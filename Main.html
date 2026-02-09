@@ -1,0 +1,241 @@
+<html lang="en" class="scroll-smooth"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube Intelligence | AI Video Analysis</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Space+Grotesk:wght@500&amp;display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #030712;
+            color: #e5e7eb;
+            overflow-x: hidden;
+            font-family: 'Inter', sans-serif;
+        }
+        .font-display { font-family: 'Space Grotesk', sans-serif; }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .glass-nav {
+            background: rgba(3, 7, 18, 0.7);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .custom-input {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        .custom-input:focus {
+            border-color: rgba(249, 115, 22, 0.5);
+            background: rgba(255, 255, 255, 0.05);
+            outline: none;
+            box-shadow: 0 0 20px -5px rgba(249, 115, 22, 0.2);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-orange-500/30 selection:text-orange-200">
+
+<div class="aura-background-component fixed top-0 w-full h-screen -z-10" data-alpha-mask="80" style="mask-image: linear-gradient(to bottom, transparent, black 0%, black 80%, transparent); -webkit-mask-image: linear-gradient(to bottom, transparent, black 0%, black 80%, transparent)">
+    <div class="w-full h-full">
+        <div class="w-full h-full relative">
+            <div class="aura-background-component top-0 w-full absolute h-full">
+                <div data-us-project="bKN5upvoulAmWvInmHza" class="absolute w-full h-full left-0 top-0"></div>
+                <script type="text/javascript">!function(){if(!window.UnicornStudio){window.UnicornStudio={isInitialized:!1};var i=document.createElement("script");i.src="https://cdn.jsdelivr.net/gh/hiunicornstudio/unicornstudio.js@v1.4.29/dist/unicornStudio.umd.js",i.onload=function(){window.UnicornStudio.isInitialized||(UnicornStudio.init(),window.UnicornStudio.isInitialized=!0)},(document.head || document.body).appendChild(i)}}();</script>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <nav class="fixed top-0 w-full z-50 glass-nav transition-all duration-300">
+        <div class="flex h-16 max-w-7xl mx-auto px-6 items-center justify-between">
+            <a href="#" class="flex items-center gap-2 group">
+                <div class="w-6 h-6 rounded bg-gradient-to-tr from-white to-orange-500 flex items-center justify-center">
+                    <iconify-icon icon="solar:play-stream-bold" class="text-black text-[14px]"></iconify-icon>
+                </div>
+                <span class="text-sm font-semibold tracking-tight text-white font-display uppercase">YT Intelligence</span>
+            </a>
+            <div class="flex items-center gap-4">
+                <span class="text-[10px] text-stone-500 font-mono hidden md:block tracking-widest uppercase">Analysis Core v3.0</span>
+            </div>
+        </div>
+    </nav>
+
+    <section class="md:pt-48 md:pb-32 overflow-hidden pt-32 pb-40 relative" id="hero">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[500px] bg-orange-500/10 rounded-[100%] blur-[100px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-6 relative z-10 text-center">
+            <div data-aos="fade-down" class="inline-flex items-center gap-2 px-3 py-1 rounded-full border text-[10px] uppercase tracking-widest mb-8 bg-white/5 border-white/10 text-orange-300">
+                <span class="flex h-2 w-2 relative">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 bg-orange-400"></span>
+                    <span class="relative inline-flex rounded-full h-2 w-2 bg-orange-500"></span>
+                </span>
+                AI-Powered Video Analysis
+            </div>
+
+            <h1 data-aos="fade-up" data-aos-delay="100" class="md:text-7xl lg:text-8xl leading-[1.1] text-5xl font-medium text-white tracking-tight max-w-4xl mx-auto mb-6 font-display">
+                Video Insights <br> <span class="text-stone-500">into PDF Intelligence.</span>
+            </h1>
+            
+            <p data-aos="fade-up" data-aos-delay="200" class="text-lg md:text-xl max-w-2xl mx-auto mb-12 font-light leading-relaxed text-stone-400">
+                Paste a YouTube link to generate a PDF report of the content.
+            </p>
+
+            <div data-aos="fade-up" data-aos-delay="300" id="input-section" class="max-w-xl mx-auto space-y-4 transition-all duration-500">
+                <div class="relative group">
+                    <div class="absolute inset-y-0 left-4 flex items-center text-stone-500 group-focus-within:text-orange-500 transition-colors">
+                        <iconify-icon icon="solar:link-linear" width="20"></iconify-icon>
+                    </div>
+                    <input type="text" id="urlInput" placeholder="Paste YouTube Video URL here..." class="w-full h-14 pl-12 pr-4 rounded-2xl custom-input text-white text-sm font-light">
+                </div>
+                
+                <button id="mainBtn" onclick="processVideo()" class="w-full h-12 rounded-xl text-sm font-medium transition-all flex items-center justify-center gap-2 bg-white text-black hover:bg-orange-500 hover:text-white group disabled:opacity-50">
+                    <span id="btnText">Generate Intelligence Report</span>
+                    <iconify-icon id="btnIcon" icon="solar:stars-minimalistic-bold" width="18" class="group-hover:rotate-12 transition-transform"></iconify-icon>
+                    <iconify-icon id="loadingSpinner" icon="solar:refresh-circle-bold" width="20" class="hidden animate-spin"></iconify-icon>
+                </button>
+            </div>
+
+            <div id="download-section" class="max-w-xl mx-auto hidden opacity-0 translate-y-4 transition-all duration-700">
+                <div class="glass-panel p-6 rounded-2xl border-orange-500/30 bg-orange-500/5">
+                    <div class="flex items-center justify-between mb-6">
+                        <div class="flex items-center gap-4 text-left">
+                            <div class="w-12 h-12 rounded-lg bg-red-500/20 flex items-center justify-center text-red-500">
+                                <iconify-icon icon="solar:file-pdf-bold" width="28"></iconify-icon>
+                            </div>
+                            <div>
+                                <div class="text-sm font-medium text-white">analysis_report.pdf</div>
+                                <div class="text-[10px] text-stone-500 uppercase tracking-widest">Ready for Download</div>
+                            </div>
+                        </div>
+                        <iconify-icon icon="solar:check-circle-bold" class="text-emerald-500" width="24"></iconify-icon>
+                    </div>
+                    <div class="flex gap-3">
+                        <a id="downloadBtn" href="#" target="_blank" class="flex-1 h-11 bg-white text-black rounded-xl text-xs font-bold uppercase tracking-widest hover:bg-stone-200 transition-colors flex items-center justify-center gap-2">
+                            <iconify-icon icon="solar:download-minimalistic-bold" width="18"></iconify-icon>
+                            Download Report
+                        </a>
+                        <button onclick="resetUI()" class="w-11 h-11 flex items-center justify-center rounded-xl border border-white/10 text-stone-400 hover:text-white hover:bg-white/5 transition-all">
+                            <iconify-icon icon="solar:restart-bold" width="20"></iconify-icon>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-12 text-center border-t border-white/5 relative z-10">
+        <div class="mb-4">
+            <p class="text-[10px] text-stone-600 uppercase tracking-[0.4em] mb-2">
+                AI Powered • Professional Reports
+            </p>
+            <p class="text-[10px] text-stone-700 font-light tracking-[0.2em] uppercase">
+                Copyright © M.BSR
+            </p>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true, easing: 'ease-out-quad' });
+
+        // --- إعدادات n8n ---
+        const N8N_WEBHOOK_URL = 'https://mirabs.app.n8n.cloud/webhook-test/Youtube_to_Text';
+
+        async function processVideo() {
+            const urlInput = document.getElementById('urlInput');
+            const videoUrl = urlInput.value.trim();
+            const btnText = document.getElementById('btnText');
+            const btnIcon = document.getElementById('btnIcon');
+            const loadingSpinner = document.getElementById('loadingSpinner');
+            const mainBtn = document.getElementById('mainBtn');
+
+            if(!videoUrl) {
+                urlInput.focus();
+                return;
+            }
+
+            // تحديث حالة الزر إلى جاري التحميل
+            mainBtn.disabled = true;
+            btnText.innerText = "Analyzing Video...";
+            btnIcon.classList.add('hidden');
+            loadingSpinner.classList.remove('hidden');
+
+            try {
+                // إرسال الطلب إلى n8n
+                const response = await fetch(N8N_WEBHOOK_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ youtube_url: videoUrl })
+                });
+
+                if (!response.ok) throw new Error('Network response was not ok');
+
+                const data = await response.json();
+                
+                // نفترض أن n8n سيعيد كائن يحتوي على رابط الملف مثل: { pdf_url: "..." }
+                const pdfUrl = data.pdf_url;
+
+                if (pdfUrl) {
+                    document.getElementById('downloadBtn').href = pdfUrl;
+                    showDownloadSection();
+                } else {
+                    alert("Analysis complete, but no download link was received.");
+                    resetUI();
+                }
+
+            } catch (error) {
+                console.error('Error:', error);
+                alert("Something went wrong. Please check your n8n connection.");
+                resetUI();
+            }
+        }
+
+        function showDownloadSection() {
+            const inputSection = document.getElementById('input-section');
+            const downloadSection = document.getElementById('download-section');
+            
+            inputSection.style.opacity = '0';
+            inputSection.style.transform = 'translateY(-10px)';
+            
+            setTimeout(() => {
+                inputSection.classList.add('hidden');
+                downloadSection.classList.remove('hidden');
+                void downloadSection.offsetWidth;
+                downloadSection.style.opacity = '1';
+                downloadSection.style.transform = 'translateY(0)';
+            }, 400);
+        }
+
+        function resetUI() {
+            const inputSection = document.getElementById('input-section');
+            const downloadSection = document.getElementById('download-section');
+            const mainBtn = document.getElementById('mainBtn');
+            const urlInput = document.getElementById('urlInput');
+
+            downloadSection.style.opacity = '0';
+            downloadSection.style.transform = 'translateY(10px)';
+
+            setTimeout(() => {
+                downloadSection.classList.add('hidden');
+                inputSection.classList.remove('hidden');
+                
+                mainBtn.disabled = false;
+                document.getElementById('btnText').innerText = "Generate Intelligence Report";
+                document.getElementById('btnIcon').classList.remove('hidden');
+                document.getElementById('loadingSpinner').classList.add('hidden');
+                
+                urlInput.value = "";
+                void inputSection.offsetWidth;
+                inputSection.style.opacity = '1';
+                inputSection.style.transform = 'translateY(0)';
+            }, 400);
+        }
+    </script>
+
+</body></html>
